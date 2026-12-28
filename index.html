@@ -1,549 +1,87 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Himalayan Group of Professional Institutions (HGPI) | Admissions 2027</title>
-  <style>
-    :root {
-      --primary: #0f172a;
-      --blue: #2563eb;
-      --indigo: #4f46e5;
-      --purple: #7c3aed;
-      --teal: #0d9488;
-      --orange: #ea580c;
-      --gold: #f59e0b;
-      --green: #10b981;
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --radius: 16px;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-      --shadow-hover: 0 14px 32px rgba(37, 99, 235, 0.22);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-
-    /* Top Announcement Ribbon */
-    .ribbon {
-      background: linear-gradient(90deg, #f59e0b, #ea580c, #db2777);
-      color: #fff;
-      text-align: center;
-      padding: 0.65rem 1rem;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.01em;
-    }
-
-    /* Hero Section */
-    header {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 48%, #6d28d9 100%);
-      color: #fff;
-      padding: 4.25rem 1.5rem 3.75rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      padding: 0.4rem 1.1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
-    }
-    .first-hp-badge {
-      display: inline-block;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24);
-      color: #0f172a;
-      font-weight: 800;
-      padding: 0.45rem 1.2rem;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.45);
-    }
-    header h1 {
-      font-size: clamp(1.85rem, 4.2vw, 3rem);
-      margin-bottom: 0.7rem;
-      letter-spacing: -0.02em;
-    }
-    header p {
-      max-width: 760px;
-      margin: 0 auto 1.65rem;
-      opacity: 0.95;
-      font-size: 1.08rem;
-    }
-    .btn {
-      display: inline-block;
-      background: linear-gradient(90deg, #f59e0b, #ea580c);
-      color: #fff;
-      font-weight: 700;
-      padding: 0.9rem 1.9rem;
-      border-radius: 10px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.38);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.5);
-    }
-    .btn-outline {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.75);
-      box-shadow: none;
-      margin-left: 0.7rem;
-    }
-    .btn-outline:hover {
-      background: #fff;
-      color: #1e3a8a;
-    }
-
-    /* Sticky Nav */
-    nav {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 0.9rem 1rem;
-      text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    }
-    nav a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 700;
-      margin: 0 0.9rem;
-      font-size: 0.94rem;
-      transition: color 0.15s ease;
-    }
-    nav a:hover { color: var(--blue); }
-
-    main { max-width: 1140px; margin: 0 auto; padding: 2.5rem 1.25rem; }
-    section { margin-bottom: 3.5rem; scroll-margin-top: 76px; }
-    h2 {
-      font-size: 1.75rem;
-      color: var(--primary);
-      margin-bottom: 0.4rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .section-sub { color: var(--muted); font-size: 0.98rem; margin-bottom: 1.35rem; }
-
-    /* Highlight Banner: Complimentary ₹24,000 Program */
-    .gift-banner {
-      background: linear-gradient(135deg, #059669 0%, #0d9488 50%, #2563eb 100%);
-      color: #fff;
-      border-radius: var(--radius);
-      padding: 2rem;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 1.5rem;
-      align-items: center;
-      box-shadow: 0 12px 30px rgba(13, 148, 136, 0.28);
-      margin-bottom: 2rem;
-    }
-    .gift-tag {
-      display: inline-block;
-      background: #fef08a;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 0.25rem 0.7rem;
-      border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 0.5rem;
-    }
-    .gift-banner h2 { color: #fff; font-size: 1.65rem; margin-bottom: 0.45rem; }
-    .gift-banner p { opacity: 0.96; font-size: 1rem; }
-    .gift-price-box {
-      background: rgba(255, 255, 255, 0.16);
-      border: 2px dashed #fef08a;
-      border-radius: 12px;
-      padding: 1.1rem 1.5rem;
-      text-align: center;
-      min-width: 210px;
-    }
-    .gift-price-box .old { text-decoration: line-through; opacity: 0.85; font-size: 1.1rem; }
-    .gift-price-box .new { font-size: 2rem; font-weight: 900; color: #fef08a; line-height: 1.15; }
-    .gift-price-box span { display: block; font-size: 0.82rem; font-weight: 600; }
-
-    /* Stats */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-    }
-    .stat {
-      background: var(--surface);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      text-align: center;
-      box-shadow: var(--shadow);
-      border-top: 4px solid var(--blue);
-    }
-    .stat:nth-child(2) { border-top-color: var(--purple); }
-    .stat:nth-child(3) { border-top-color: var(--teal); }
-    .stat:nth-child(4) { border-top-color: var(--orange); }
-    .stat strong { display: block; font-size: 1.45rem; color: var(--primary); }
-    .stat span { font-size: 0.88rem; color: var(--muted); font-weight: 600; }
-
-    /* Filter Pills */
-    .filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.35rem; }
-    .filter-btn {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      color: var(--primary);
-      padding: 0.5rem 1.15rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-    .filter-btn:hover, .filter-btn.active {
-      background: linear-gradient(90deg, var(--blue), var(--indigo));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-    }
-
-    /* Clickable Program Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1.3rem;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      box-shadow: var(--shadow);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-    }
-    .card.clickable { cursor: pointer; border-top: 5px solid var(--blue); }
-    .card.clickable[data-category="law"] { border-top-color: #7c3aed; }
-    .card.clickable[data-category="pharmacy"] { border-top-color: #0d9488; }
-    .card.clickable[data-category="nursing"] { border-top-color: #e11d48; }
-    .card.clickable[data-category="management"] { border-top-color: #ea580c; }
-    .card.clickable[data-category="it-ai"] { border-top-color: #0284c7; }
-    .card.clickable:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--blue);
-    }
-    .free-pill {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.22rem 0.6rem;
-      border-radius: 6px;
-      margin-bottom: 0.65rem;
-    }
-    .card h3 { color: var(--primary); margin-bottom: 0.45rem; font-size: 1.18rem; }
-    .card p { color: var(--muted); font-size: 0.93rem; }
-    .card-footer {
-      margin-top: 1.15rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.86rem;
-    }
-    .meta { font-weight: 700; color: var(--indigo); }
-    .apply-link {
-      background: #eff6ff;
-      color: var(--blue);
-      font-weight: 800;
-      padding: 0.3rem 0.75rem;
-      border-radius: 8px;
-      transition: all 0.15s ease;
-    }
-    .card.clickable:hover .apply-link {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    /* Comparison Table */
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; text-align: left; }
-    th, td { padding: 0.95rem 1.05rem; border-bottom: 1px solid var(--border); }
-    th {
-      background: linear-gradient(90deg, #1e3a8a, #4f46e5);
-      color: #fff;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    tbody tr { cursor: pointer; transition: background 0.15s ease; }
-    tbody tr:hover { background: #eff6ff; }
-    tbody tr:last-child td { border-bottom: none; }
-    .hgpi-fee {
-      font-weight: 800;
-      color: #047857;
-      font-size: 1rem;
-    }
-    .bonus-chip {
-      display: inline-block;
-      background: #fef3c7;
-      color: #92400e;
-      font-weight: 800;
-      font-size: 0.78rem;
-      padding: 0.25rem 0.6rem;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .row-cta {
-      display: inline-block;
-      background: linear-gradient(90deg, #2563eb, #4f46e5);
-      color: #fff;
-      font-weight: 700;
-      padding: 0.35rem 0.8rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      white-space: nowrap;
-    }
-
-    /* Form */
-    .form-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 6px solid var(--indigo);
-      border-radius: var(--radius);
-      padding: 2.2rem;
-      box-shadow: var(--shadow);
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1.15rem;
-      margin-bottom: 1.15rem;
-    }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; }
-    input, select, textarea {
-      width: 100%;
-      padding: 0.78rem 0.95rem;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      font-size: 0.96rem;
-      font-family: inherit;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
-    }
-    textarea { min-height: 105px; resize: vertical; }
-    .check { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.88rem; color: var(--muted); }
-    .check input { width: auto; margin-top: 0.25rem; }
-    .status { margin-top: 1rem; padding: 0.95rem 1.1rem; border-radius: 10px; display: none; font-size: 0.94rem; font-weight: 600; }
-    .status.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-
-    footer {
-      background: #0f172a;
-      color: #cbd5e1;
-      text-align: center;
-      padding: 2.25rem 1.25rem;
-      font-size: 0.92rem;
-    }
-    footer strong { color: #fff; }
-    footer a { color: #fbbf24; text-decoration: none; font-weight: 600; }
-
-    @media (max-width: 768px) {
-      .gift-banner { grid-template-columns: 1fr; text-align: center; }
-      .btn-outline { margin-left: 0; margin-top: 0.65rem; }
-    }
-  </style>
-</head>
-<body>
-  <div class="ribbon">
-    &#127881; FIRST TIME IN HIMACHAL PRADESH: Every enrolled student gets the AI &amp; Cybersecurity Program by MagNext.tech worth &#8377;24,000 COMPLETELY FREE!
-  </div>
-
-  <header>
-    <div class="first-hp-badge">&#9733; First Time in Himachal Pradesh</div>
-    <br>
-    <div class="badge">Est. 2002 &bull; Approved by AICTE, PCI, INC &amp; NCTE</div>
-    <h1>Himalayan Group of Professional Institutions (HGPI)</h1>
-    <p>Kala Amb, District Sirmaur, Himachal Pradesh &mdash; Build a future-ready career in Engineering, Law, Pharmacy, Nursing, Management, or IT. Enroll in <strong>any course</strong> and unlock our industry-aligned <strong>AI &amp; Cybersecurity Program worth &#8377;24,000 absolutely complimentary!</strong></p>
-    <a class="btn" href="#inquiry">Claim Your Seat &amp; Free Program</a>
-    <a class="btn btn-outline" href="#comparison">Compare Program Fees</a>
-  </header>
-
-  <nav>
-    <a href="#programs">Programs</a>
-    <a href="#comparison">Fee Comparison</a>
-    <a href="#campus">Campus Life</a>
-    <a href="#inquiry">Apply Now</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <main>
-    <!-- Complimentary ₹24,000 Spotlight -->
-    <section>
-      <div class="gift-banner">
-        <div>
-          <div class="gift-tag">&#128640; Exclusive Launch &bull; First Time in Himachal Pradesh</div>
-          <h2>FREE AI &amp; Cybersecurity Program with Every Course!</h2>
-          <p>In collaboration with <strong>MagNext.tech</strong>, every student enrolling in B.Tech, Law, Pharmacy, Nursing, BBA, BCA, or MBA at HGPI receives hands-on, industry-certified <strong>AI &amp; Cybersecurity training worth &#8377;24,000 completely complimentary</strong>.</p>
-        </div>
-        <div class="gift-price-box">
-          <div class="old">Worth &#8377;24,000</div>
-          <div class="new">FREE</div>
-          <span>Included with Every Course</span>
-        </div>
+        <li><strong>Applications Open</strong><span>January 15, 2027</span></li>
+        <li><strong>Early Action &amp; Scholarship Deadline</strong><span>March 31, 2027</span></li>
+        <li><strong>Regular Application Deadline</strong><span>May 31, 2027</span></li>
+        <li><strong>Counseling &amp; Seat Allotment</strong><span>June 15 – July 10, 2027</span></li>
+        <li><strong>Academic Session Begins</strong><span>August 2, 2027</span></li>
+      </ul>
+    </section>
+    <section id="admissions">
+      <div class="section-header">
+        <span class="eyebrow">Get Started</span>
+        <h2>Admissions Inquiry Form</h2>
+        <p>Submit your details below and our admissions counselor will contact you with fee details, scholarships, and your complimentary ₹24,000 MagNext.tech AI &amp; Cybersecurity track.</p>
       </div>
-
-      <div class="stats">
-        <div class="stat"><strong>7+ Streams</strong><span>Career-Focused Degrees</span></div>
-        <div class="stat"><strong>&#8377;24,000 Value</strong><span>Free AI &amp; Cyber Program</span></div>
-        <div class="stat"><strong>Est. 2002</strong><span>24+ Years of Legacy</span></div>
-        <div class="stat"><strong>On-Campus</strong><span>Modern Labs &amp; Hostel</span></div>
+      <div class="form-card">
+        <form id="admissionsForm" action="mailto:aman39010@gmail.com" method="POST" enctype="text/plain">
+          <div class="form-grid">
+            <div><label for="fullName">Student Full Name <span class="req">*</span></label><input type="text" id="fullName" name="Student Name" placeholder="Enter your full name" required /></div>
+            <div><label for="phone">Phone Number <span class="req">*</span></label><input type="tel" id="phone" name="Phone Number" placeholder="+91 98765 43210" required /></div>
+            <div><label for="email">Email Address <span class="req">*</span></label><input type="email" id="email" name="Email Address" placeholder="you@example.com" required /></div>
+            <div><label for="city">City / Town</label><input type="text" id="city" name="City" placeholder="e.g. Kala Amb, Nahan, Chandigarh" /></div>
+            <div>
+              <label for="course">Course of Interest <span class="req">*</span></label>
+              <select id="course" name="Course of Interest" required>
+                <option value="" disabled selected>Select a course</option>
+                <option value="B.Tech (CSE / AI & ML / Civil / EE / ME)">B.Tech (CSE / AI &amp; ML / Civil / EE / ME)</option>
+                <option value="B.A. LL.B. (5 Years)">B.A. LL.B. (5 Years)</option>
+                <option value="LL.B. (3 Years)">LL.B. (3 Years)</option>
+                <option value="B.Pharmacy (4 Years)">B.Pharmacy (4 Years)</option>
+                <option value="D.Pharmacy (2 Years)">D.Pharmacy (2 Years)</option>
+                <option value="M.Pharmacy (2 Years)">M.Pharmacy (2 Years)</option>
+                <option value="B.Sc. Nursing (4 Years)">B.Sc. Nursing (4 Years)</option>
+                <option value="GNM (3 Years)">GNM (3 Years)</option>
+                <option value="BBA (3 Years)">BBA (3 Years)</option>
+                <option value="BCA (3 Years)">BCA (3 Years)</option>
+                <option value="MBA (2 Years)">MBA (2 Years)</option>
+                <option value="B.Ed. / D.El.Ed. (2 Years)">B.Ed. / D.El.Ed. (2 Years)</option>
+              </select>
+            </div>
+            <div><label for="qualification">Highest Qualification &amp; Score</label><input type="text" id="qualification" name="Qualification" placeholder="e.g. 12th Science - 78%" /></div>
+            <div class="full-width"><label for="message">Questions / Additional Message</label><textarea id="message" name="Message" placeholder="Ask about scholarships, hostel, campus visit, or the free MagNext.tech AI & Cybersecurity program..."></textarea></div>
+            <div class="full-width consent">
+              <input type="checkbox" id="consent" name="Consent" value="Yes" required />
+              <label for="consent" style="font-weight:400; margin:0;">I agree to be contacted by the HGPI Admissions team regarding my inquiry and the complimentary ₹24,000 MagNext.tech AI &amp; Cybersecurity program.</label>
+            </div>
+            <div class="full-width"><button type="submit" class="submit-btn">Submit Admissions Inquiry</button></div>
+          </div>
+          <div class="form-status" id="formStatus">Thank you! Your inquiry is ready to send to aman39010@gmail.com.</div>
+          <p class="form-note">Direct admissions contact: <a href="mailto:aman39010@gmail.com">aman39010@gmail.com</a></p>
+        </form>
       </div>
     </section>
-
-    <!-- Clickable Programs -->
-    <section id="programs">
-      <h2>&#127891; Academic Programs Offered</h2>
-      <p class="section-sub">Click any course card below to auto-select it in the inquiry form and claim your complimentary &#8377;24,000 AI &amp; Cybersecurity program.</p>
-
-      <div class="filters" role="tablist" aria-label="Filter programs">
-        <button class="filter-btn active" data-filter="all">All Courses</button>
-        <button class="filter-btn" data-filter="engineering">Engineering</button>
-        <button class="filter-btn" data-filter="law">Law</button>
-        <button class="filter-btn" data-filter="pharmacy">Pharmacy</button>
-        <button class="filter-btn" data-filter="nursing">Nursing</button>
-        <button class="filter-btn" data-filter="management">Management</button>
-        <button class="filter-btn" data-filter="it-ai">IT &amp; AI</button>
-      </div>
-
-      <div class="grid" id="programGrid">
-        <div class="card clickable" data-category="engineering" data-course="B.Tech (Engineering)">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Engineering (B.Tech)</h3>
-            <p>Computer Science &amp; Engineering (CSE), AI &amp; ML, Civil, Electrical, and Mechanical Engineering.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">4 Years &bull; &#8377;2.83 Lakh*</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="law" data-course="Law (B.A. LL.B. / LL.B.)">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Law (B.A. LL.B. &amp; LL.B.)</h3>
-            <p>Constitutional law, criminal justice, civil rights, and courtroom exposure with a dedicated Moot Court facility.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">5 Yrs / 3 Yrs</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="pharmacy" data-course="Pharmacy (B.Pharmacy / D.Pharmacy / M.Pharmacy)">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Pharmacy (B.Pharm, D.Pharm &amp; M.Pharm)</h3>
-            <p>Pharmaceutical sciences, drug formulation, and clinical chemistry approved by PCI.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">4 / 2 / 2 Yrs</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="nursing" data-course="Nursing (B.Sc. Nursing / GNM)">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Nursing (B.Sc. Nursing &amp; GNM)</h3>
-            <p>Clinical training in patient care, community health, and hospital management approved by INC.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">4 Yrs / 3 Yrs</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="management" data-course="BBA">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Management &ndash; UG (BBA)</h3>
-            <p>Foundational skills in leadership, marketing, finance, and entrepreneurship.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">3 Years &bull; &#8377;1.20 Lakh*</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="it-ai" data-course="BCA">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Computer Applications (BCA)</h3>
-            <p>Programming, algorithms, databases, and modern software systems.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">3 Years &bull; &#8377;1.35 Lakh*</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="management" data-course="MBA">
-          <div>
-            <span class="free-pill">&#127873; + FREE &#8377;24,000 AI &amp; Cyber Program</span>
-            <h3>Management &ndash; PG (MBA)</h3>
-            <p>Strategic leadership across Finance, HR, Marketing, and International Business.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">2 Years &bull; &#8377;1.39 Lakh*</span>
-            <span class="apply-link">Apply &rarr;</span>
-          </div>
-        </div>
-
-        <div class="card clickable" data-category="it-ai" data-course="AI & Cybersecurity (MagNext.tech)">
-          <div>
-            <span class="free-pill">&#9733; Complimentary with Every Degree</span>
-            <h3>AI &amp; Cybersecurity (MagNext.tech)</h3>
-            <p>Hands-on AI tools, generative workflows, ethical hacking fundamentals, and digital safety certification.</p>
-          </div>
-          <div class="card-footer">
-            <span class="meta">Worth &#8377;24,000 &bull; FREE</span>
-            <span class="apply-link">Claim &rarr;</span>
-          </div>
+  </main>
+  <footer>
+    <p><strong>Himalayan Group of Professional Institutions (HGPI)</strong> • Kala Amb, District Sirmaur, Himachal Pradesh</p>
+    <p style="margin-top:0.4rem;">Complimentary ₹24,000 AI &amp; Cybersecurity Program in collaboration with <strong>MagNext.tech</strong> • Contact: <a href="mailto:aman39010@gmail.com">aman39010@gmail.com</a></p>
+    <p style="margin-top:0.4rem; opacity:0.75;">© 2027 HGPI Admissions Office. All rights reserved.</p>
+  </footer>
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.tab-btn');
+      const cards = document.querySelectorAll('.course-card');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          cards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+      const form = document.getElementById('admissionsForm');
+      const status = document.getElementById('formStatus');
+      if (form && status) {
+        form.addEventListener('submit', function () {
+          status.style.display = 'block';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
