@@ -9,14 +9,18 @@
       --primary: #1a365d;
       --primary-light: #2b6cb0;
       --accent: #d69e2e;
-      --bg: #f7fafc;
+      --accent-hover: #b7791f;
+      --bg: #f4f7fb;
       --surface: #ffffff;
       --text: #1a202c;
       --muted: #4a5568;
       --border: #e2e8f0;
       --radius: 12px;
+      --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 10px 24px rgba(26, 54, 93, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -26,124 +30,221 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
-      padding: 3.5rem 1.5rem;
+      padding: 4rem 1.5rem 3.5rem;
       text-align: center;
     }
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.16);
-      padding: 0.35rem 0.85rem;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 0.35rem 0.95rem;
       border-radius: 999px;
       font-size: 0.85rem;
-      margin-bottom: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 1rem;
     }
-    header h1 { font-size: clamp(1.7rem, 4vw, 2.6rem); margin-bottom: 0.6rem; }
-    header p { max-width: 760px; margin: 0 auto 1.25rem; opacity: 0.95; }
+    header h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); margin-bottom: 0.65rem; letter-spacing: -0.02em; }
+    header p { max-width: 720px; margin: 0 auto 1.5rem; opacity: 0.95; font-size: 1.05rem; }
     .btn {
       display: inline-block;
       background: var(--accent);
       color: #1a202c;
       font-weight: 700;
-      padding: 0.8rem 1.6rem;
+      padding: 0.85rem 1.75rem;
       border-radius: 8px;
       text-decoration: none;
       border: none;
       cursor: pointer;
       font-size: 1rem;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
+    .btn:hover { background: var(--accent-hover); color: #fff; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 2px solid rgba(255,255,255,0.65);
+      margin-left: 0.6rem;
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); color: #fff; }
     nav {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 0.85rem 1rem;
       text-align: center;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 100;
     }
     nav a {
       color: var(--primary);
       text-decoration: none;
       font-weight: 600;
-      margin: 0 0.75rem;
+      margin: 0 0.85rem;
       font-size: 0.95rem;
+      transition: color 0.15s ease;
     }
-    main { max-width: 1080px; margin: 0 auto; padding: 2.25rem 1.25rem; }
-    section { margin-bottom: 2.75rem; }
+    nav a:hover { color: var(--primary-light); }
+    main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem; }
+    section { margin-bottom: 3.25rem; scroll-margin-top: 72px; }
     h2 {
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       color: var(--primary);
-      margin-bottom: 1rem;
+      margin-bottom: 0.4rem;
       padding-bottom: 0.4rem;
       border-bottom: 2px solid var(--border);
     }
-    .notice {
-      background: #fffbeb;
-      border: 1px solid #f6e05e;
-      border-left: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.95rem;
-    }
+    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.25rem; }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1rem;
     }
     .stat {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1rem;
+      padding: 1.15rem;
       text-align: center;
+      box-shadow: var(--shadow);
     }
-    .stat strong { display: block; font-size: 1.35rem; color: var(--primary); }
+    .stat strong { display: block; font-size: 1.4rem; color: var(--primary); }
+    .stat span { font-size: 0.88rem; color: var(--muted); }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Clickable Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.35rem;
+      padding: 1.4rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .card h3 { color: var(--primary); margin-bottom: 0.4rem; font-size: 1.1rem; }
+    .card.clickable { cursor: pointer; }
+    .card.clickable:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary-light);
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.45rem; font-size: 1.12rem; }
     .card p { color: var(--muted); font-size: 0.93rem; }
-    .meta { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 600; color: var(--primary-light); }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left; }
-    th, td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); }
-    th { background: var(--primary); color: #fff; }
+    .card-footer {
+      margin-top: 1rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .meta { font-weight: 600; color: var(--primary-light); }
+    .apply-link {
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .card.highlight {
+      border: 2px solid var(--accent);
+      background: linear-gradient(180deg, #fffdf5 0%, #ffffff 100%);
+    }
+
+    /* Clickable Fee Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.94rem; text-align: left; }
+    th, td { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--primary); color: #fff; font-weight: 600; }
+    tbody tr { cursor: pointer; transition: background 0.15s ease; }
+    tbody tr:hover { background: #edf2f7; }
+    tbody tr:last-child td { border-bottom: none; }
+    .row-cta {
+      display: inline-block;
+      background: #ebf4ff;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    tbody tr:hover .row-cta {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Form */
     .form-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.75rem;
+      padding: 2rem;
+      box-shadow: var(--shadow);
     }
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 1.1rem;
     }
     .full { grid-column: 1 / -1; }
-    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.3rem; }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; }
     input, select, textarea {
       width: 100%;
-      padding: 0.7rem 0.85rem;
+      padding: 0.72rem 0.9rem;
       border: 1px solid #cbd5e0;
       border-radius: 8px;
       font-size: 0.95rem;
       font-family: inherit;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
     }
     textarea { min-height: 100px; resize: vertical; }
-    .check { display: flex; align-items: flex-start; gap: 0.5rem; font-size: 0.88rem; color: var(--muted); }
+    .check { display: flex; align-items: flex-start; gap: 0.55rem; font-size: 0.88rem; color: var(--muted); }
     .check input { width: auto; margin-top: 0.25rem; }
-    .status { margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; display: none; font-size: 0.92rem; }
+    .status { margin-top: 1rem; padding: 0.9rem 1rem; border-radius: 8px; display: none; font-size: 0.93rem; }
     .status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
     footer {
       background: var(--primary);
       color: #fff;
@@ -151,21 +252,26 @@
       padding: 2rem 1.25rem;
       font-size: 0.9rem;
     }
-    footer a { color: var(--accent); }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    @media (max-width: 600px) {
+      .btn-outline { margin-left: 0; margin-top: 0.65rem; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="badge">Est. 2002 &bull; Approved by AICTE, PCI, INC &amp; NCTE</div>
     <h1>Himalayan Group of Professional Institutions (HGPI)</h1>
-    <p>Kala Amb, District Sirmaur, Himachal Pradesh &mdash; Engineering, Law, Pharmacy, Nursing, BBA, BCA, MBA, and the MagNext.tech AI &amp; Cybersecurity add-on program.</p>
-    <a class="btn" href="#inquiry">Apply / Request Callback</a>
+    <p>Kala Amb, District Sirmaur, Himachal Pradesh &mdash; Explore career-ready programs in Engineering, Law, Pharmacy, Nursing, Management, IT, and our industry-aligned AI &amp; Cybersecurity add-on with MagNext.tech.</p>
+    <a class="btn" href="#inquiry">Apply Now</a>
+    <a class="btn btn-outline" href="#fees">View Program Fees</a>
   </header>
 
   <nav>
     <a href="#programs">Programs</a>
-    <a href="#fees">Tuition Fees</a>
-    <a href="#campus">Hostel &amp; Campus</a>
+    <a href="#fees">Fee Overview</a>
+    <a href="#campus">Campus &amp; Facilities</a>
     <a href="#inquiry">Inquiry Form</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -173,94 +279,196 @@
   <main>
     <section>
       <div class="stats">
-        <div class="stat"><strong>7+</strong>Core Streams</div>
-        <div class="stat"><strong>2002</strong>Year Established</div>
-        <div class="stat"><strong>On-Campus</strong>Hostel Available</div>
-        <div class="stat"><strong>Tuition Only</strong>Fee Comparison</div>
-      </div>
-      <div class="notice">
-        <strong>Fee Comparison Notice:</strong> All fee comparisons below are strictly based on <strong>tuition fees only</strong>. Hostel, mess, and travel/commute expenses are excluded because on-campus hostel accommodation is available at HGPI.
+        <div class="stat"><strong>7+</strong><span>Core Streams</span></div>
+        <div class="stat"><strong>2002</strong><span>Year Established</span></div>
+        <div class="stat"><strong>On-Campus</strong><span>Residential Facilities</span></div>
+        <div class="stat"><strong>MagNext.tech</strong><span>AI &amp; Cybersecurity Partner</span></div>
       </div>
     </section>
 
     <section id="programs">
       <h2>Academic Programs Offered</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Engineering (B.Tech)</h3>
-          <p>Computer Science &amp; Engineering (CSE), AI &amp; ML, Civil, Electrical, and Mechanical Engineering.</p>
-          <div class="meta">4 Years &bull; Full-Time</div>
+      <p class="section-sub">Click any program card below to jump straight to the inquiry form with that course pre-selected.</p>
+      
+      <div class="filters" role="tablist" aria-label="Filter programs">
+        <button class="filter-btn active" data-filter="all">All Programs</button>
+        <button class="filter-btn" data-filter="engineering">Engineering</button>
+        <button class="filter-btn" data-filter="law">Law</button>
+        <button class="filter-btn" data-filter="pharmacy">Pharmacy</button>
+        <button class="filter-btn" data-filter="nursing">Nursing</button>
+        <button class="filter-btn" data-filter="management">Management</button>
+        <button class="filter-btn" data-filter="it-ai">IT &amp; AI</button>
+      </div>
+
+      <div class="grid" id="programGrid">
+        <div class="card clickable" data-category="engineering" data-course="B.Tech (Engineering)">
+          <div>
+            <h3>Engineering (B.Tech)</h3>
+            <p>Computer Science &amp; Engineering (CSE), AI &amp; ML, Civil, Electrical, and Mechanical Engineering.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">4 Years &bull; Full-Time</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Law (B.A. LL.B. &amp; LL.B.)</h3>
-          <p>Constitutional law, criminal justice, civil rights, and courtroom exposure with a dedicated Moot Court facility.</p>
-          <div class="meta">5 Years / 3 Years</div>
+
+        <div class="card clickable" data-category="law" data-course="Law (B.A. LL.B. / LL.B.)">
+          <div>
+            <h3>Law (B.A. LL.B. &amp; LL.B.)</h3>
+            <p>Constitutional law, criminal justice, civil rights, and courtroom exposure with a dedicated Moot Court facility.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">5 Years / 3 Years</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Pharmacy (B.Pharmacy, D.Pharmacy &amp; M.Pharmacy)</h3>
-          <p>Pharmaceutical sciences, drug formulation, and clinical chemistry approved by PCI.</p>
-          <div class="meta">4 Yrs / 2 Yrs / 2 Yrs</div>
+
+        <div class="card clickable" data-category="pharmacy" data-course="Pharmacy (B.Pharmacy / D.Pharmacy / M.Pharmacy)">
+          <div>
+            <h3>Pharmacy (B.Pharm, D.Pharm &amp; M.Pharm)</h3>
+            <p>Pharmaceutical sciences, drug formulation, and clinical chemistry approved by PCI.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">4 Yrs / 2 Yrs / 2 Yrs</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Nursing (B.Sc. Nursing &amp; GNM)</h3>
-          <p>Clinical training in patient care, community health, and hospital management approved by INC.</p>
-          <div class="meta">4 Years / 3 Years</div>
+
+        <div class="card clickable" data-category="nursing" data-course="Nursing (B.Sc. Nursing / GNM)">
+          <div>
+            <h3>Nursing (B.Sc. Nursing &amp; GNM)</h3>
+            <p>Clinical training in patient care, community health, and hospital management approved by INC.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">4 Years / 3 Years</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Management - UG (BBA)</h3>
-          <p>Foundational skills in leadership, marketing, finance, and entrepreneurship.</p>
-          <div class="meta">3 Years &bull; Full-Time</div>
+
+        <div class="card clickable" data-category="management" data-course="BBA">
+          <div>
+            <h3>Management &ndash; UG (BBA)</h3>
+            <p>Foundational skills in leadership, marketing, finance, and entrepreneurship.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">3 Years &bull; Full-Time</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Computer Applications (BCA)</h3>
-          <p>Programming, algorithms, databases, and software systems.</p>
-          <div class="meta">3 Years &bull; Full-Time</div>
+
+        <div class="card clickable" data-category="it-ai" data-course="BCA">
+          <div>
+            <h3>Computer Applications (BCA)</h3>
+            <p>Programming, algorithms, databases, and modern software systems.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">3 Years &bull; Full-Time</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>Management - PG (MBA)</h3>
-          <p>Strategic leadership across Finance, HR, Marketing, and International Business.</p>
-          <div class="meta">2 Years &bull; Full-Time</div>
+
+        <div class="card clickable" data-category="management" data-course="MBA">
+          <div>
+            <h3>Management &ndash; PG (MBA)</h3>
+            <p>Strategic leadership across Finance, HR, Marketing, and International Business.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">2 Years &bull; Full-Time</span>
+            <span class="apply-link">Apply &rarr;</span>
+          </div>
         </div>
-        <div class="card">
-          <h3>AI &amp; Cybersecurity (MagNext.tech)</h3>
-          <p>Industry-aligned add-on program offered in association with MagNext.tech.</p>
-          <div class="meta">Add-on Program &bull; Fee: &#8377;24,000</div>
+
+        <div class="card clickable highlight" data-category="it-ai" data-course="AI & Cybersecurity (MagNext.tech)">
+          <div>
+            <h3>AI &amp; Cybersecurity (MagNext.tech)</h3>
+            <p>Industry-aligned add-on certification program delivered in association with MagNext.tech.</p>
+          </div>
+          <div class="card-footer">
+            <span class="meta">Add-on &bull; &#8377;24,000</span>
+            <span class="apply-link">Enroll &rarr;</span>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="fees">
-      <h2>Tuition Fee Comparison (Tuition Only)</h2>
+      <h2>Program Fee Overview</h2>
+      <p class="section-sub">Click any row below to select that course in the inquiry form and get full admission details.</p>
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
               <th>Program</th>
               <th>Duration</th>
-              <th>Approx. Total Tuition Fee*</th>
-              <th>Hostel &amp; Travel</th>
+              <th>Approx. Fee*</th>
+              <th>Action</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>Engineering (B.Tech)</strong></td><td>4 Years</td><td>&#8377;2.83 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>Law (B.A. LL.B.)</strong></td><td>5 Years</td><td>&#8377;2.52 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>Law (LL.B.)</strong></td><td>3 Years</td><td>&#8377;1.52 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>Pharmacy (B.Pharmacy)</strong></td><td>4 Years</td><td>&#8377;3.05 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>Nursing (B.Sc. Nursing)</strong></td><td>4 Years</td><td>&#8377;4.50 &ndash; 5.18 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>BBA</strong></td><td>3 Years</td><td>&#8377;1.20 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>BCA</strong></td><td>3 Years</td><td>&#8377;1.35 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>MBA</strong></td><td>2 Years</td><td>&#8377;1.39 Lakh</td><td>Excluded (On-campus hostel available)</td></tr>
-            <tr><td><strong>AI &amp; Cybersecurity (MagNext.tech)</strong></td><td>Add-on</td><td>&#8377;24,000</td><td>Excluded (On-campus hostel available)</td></tr>
+            <tr data-course="B.Tech (Engineering)">
+              <td><strong>Engineering (B.Tech)</strong></td>
+              <td>4 Years</td>
+              <td>&#8377;2.83 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="Law (B.A. LL.B. / LL.B.)">
+              <td><strong>Law (B.A. LL.B.)</strong></td>
+              <td>5 Years</td>
+              <td>&#8377;2.52 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="Law (B.A. LL.B. / LL.B.)">
+              <td><strong>Law (LL.B.)</strong></td>
+              <td>3 Years</td>
+              <td>&#8377;1.52 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="Pharmacy (B.Pharmacy / D.Pharmacy / M.Pharmacy)">
+              <td><strong>Pharmacy (B.Pharmacy)</strong></td>
+              <td>4 Years</td>
+              <td>&#8377;3.05 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="Nursing (B.Sc. Nursing / GNM)">
+              <td><strong>Nursing (B.Sc. Nursing)</strong></td>
+              <td>4 Years</td>
+              <td>&#8377;4.50 &ndash; 5.18 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="BBA">
+              <td><strong>BBA</strong></td>
+              <td>3 Years</td>
+              <td>&#8377;1.20 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="BCA">
+              <td><strong>BCA</strong></td>
+              <td>3 Years</td>
+              <td>&#8377;1.35 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="MBA">
+              <td><strong>MBA</strong></td>
+              <td>2 Years</td>
+              <td>&#8377;1.39 Lakh</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
+            <tr data-course="AI & Cybersecurity (MagNext.tech)">
+              <td><strong>AI &amp; Cybersecurity (MagNext.tech)</strong></td>
+              <td>Add-on</td>
+              <td>&#8377;24,000</td>
+              <td><span class="row-cta">Inquire &rarr;</span></td>
+            </tr>
           </tbody>
         </table>
       </div>
-      <p class="meta" style="color: var(--muted); font-weight: 400;">*Indicative figures compiled from public education portals for comparison purposes. Verify exact current-year tuition schedules directly with HGPI Admissions.</p>
+      <p class="section-sub" style="margin-top: 0.65rem; font-size: 0.84rem;">*Indicative academic program fees. Please submit an inquiry or contact the admissions office for exact current-year fee schedules and scholarships.</p>
     </section>
 
     <section id="campus">
-      <h2>On-Campus Hostel &amp; Facilities</h2>
+      <h2>Campus &amp; Facilities</h2>
       <div class="grid">
-        <div class="card"><h3>On-Campus Hostel</h3><p>Safe residential facilities on campus to reduce daily commuting.</p></div>
+        <div class="card"><h3>On-Campus Hostel</h3><p>Safe residential facilities right on campus for a comfortable student life.</p></div>
         <div class="card"><h3>Central Library &amp; Wi-Fi</h3><p>900 sq. m. automated central library with books, journals, digital resources, and campus Wi-Fi.</p></div>
         <div class="card"><h3>Modern Labs &amp; Moot Court</h3><p>Engineering, computer, pharmacy, and nursing labs plus a dedicated Moot Court.</p></div>
         <div class="card"><h3>Smart Classrooms</h3><p>Classrooms equipped with projectors, smart boards, and interactive learning tools.</p></div>
@@ -269,8 +477,10 @@
 
     <section id="inquiry">
       <h2>Admissions Inquiry Form</h2>
+      <p class="section-sub">Fill out the form below and our admissions team will get in touch with you shortly.</p>
       <div class="form-card">
-        <form id="inquiryForm">
+        <form id="inquiryForm" name="hgpi-admissions" method="POST" data-netlify="true">
+          <input type="hidden" name="form-name" value="hgpi-admissions">
           <div class="form-grid">
             <div>
               <label for="firstName">First Name *</label>
@@ -299,87 +509,3 @@
                 <option value="Management">Management</option>
                 <option value="MBA">MBA</option>
                 <option value="BBA">BBA</option>
-                <option value="BCA">BCA</option>
-                <option value="AI & Cybersecurity (MagNext.tech)">AI &amp; Cybersecurity (MagNext.tech)</option>
-              </select>
-            </div>
-            <div>
-              <label for="intake">Preferred Intake *</label>
-              <select id="intake" name="intake" required>
-                <option value="">Select an intake</option>
-                <option value="Spring 2027">Spring 2027</option>
-                <option value="Fall 2027">Fall 2027</option>
-                <option value="Spring 2028">Spring 2028</option>
-              </select>
-            </div>
-            <div class="full">
-              <label for="city">City / State</label>
-              <input id="city" name="city" type="text" placeholder="e.g., Zirakpur, Punjab">
-            </div>
-            <div class="full">
-              <label for="message">Questions or Additional Details</label>
-              <textarea id="message" name="message" placeholder="Academic background, scholarship questions, or counseling preferences..."></textarea>
-            </div>
-            <div class="full">
-              <label class="check">
-                <input type="checkbox" required>
-                <span>I agree to be contacted by the HGPI admissions office regarding my inquiry. *</span>
-              </label>
-            </div>
-            <div class="full">
-              <button class="btn" type="submit">Submit Admissions Inquiry</button>
-            </div>
-          </div>
-          <div id="status" class="status" role="status" aria-live="polite"></div>
-        </form>
-      </div>
-    </section>
-
-    <section id="contact">
-      <h2>Admissions Contact</h2>
-      <div class="card">
-        <p><strong>Himalayan Group of Professional Institutions (HGPI)</strong>, Kala Amb, District Sirmaur, Himachal Pradesh, India</p>
-        <p>Phone: 7477475656 / 9671306477 / 9671300918 &bull; Email: info@hgpi.in &bull; Website: <a href="https://hgpi.net/" target="_blank" rel="noopener">hgpi.net</a></p>
-        <p>Coordinator routing: aman39010@gmail.com</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    &copy; 2026 Himalayan Group of Professional Institutions (HGPI) &bull; AI &amp; Cybersecurity add-on with MagNext.tech &bull; <a href="https://hgpi.net/">hgpi.net</a>
-  </footer>
-
-  <script>
-    const FORM_ENDPOINT = ""; // Optional: add Formspree / API endpoint URL for server storage
-    const form = document.getElementById("inquiryForm");
-    const statusEl = document.getElementById("status");
-
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!form.checkValidity()) {
-        form.reportValidity();
-        return;
-      }
-      const payload = Object.fromEntries(new FormData(form).entries());
-      payload.submittedAt = new Date().toISOString();
-
-      if (FORM_ENDPOINT) {
-        const res = await fetch(FORM_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) {
-          statusEl.className = "status ok";
-          statusEl.textContent = "Could not submit online. Please email aman39010@gmail.com or info@hgpi.in.";
-          return;
-        }
-      }
-
-      statusEl.className = "status ok";
-      statusEl.textContent = "Inquiry recorded. Coordinator contact: aman39010@gmail.com.";
-      form.reset();
-    });
-  </script>
-</body>
-</html>
