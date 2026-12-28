@@ -189,7 +189,6 @@
     .course-card[data-category="nursing"] { border-top-color: #e11d48; }
     .course-card[data-category="management"] { border-top-color: #d97706; }
     .course-card[data-category="education"] { border-top-color: #0d9488; }
-    .course-card.is-hidden { display: none !important; }
     .tag { display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: #eff6ff; color: var(--primary-2); margin-bottom: 0.6rem; }
     .course-card h3 { font-size: 1.18rem; color: var(--primary); margin-bottom: 0.45rem; }
     .course-card p { font-size: 0.92rem; color: var(--muted); margin-bottom: 0.85rem; }
@@ -313,13 +312,13 @@
       </div>
 
       <div class="filter-tabs" role="tablist" aria-label="Filter courses by department">
-        <button class="tab-btn active" data-filter="all" type="button">All Programs</button>
-        <button class="tab-btn" data-filter="engineering" type="button">Engineering</button>
-        <button class="tab-btn" data-filter="law" type="button">Law</button>
-        <button class="tab-btn" data-filter="pharmacy" type="button">Pharmacy</button>
-        <button class="tab-btn" data-filter="nursing" type="button">Nursing</button>
-        <button class="tab-btn" data-filter="management" type="button">Management &amp; IT</button>
-        <button class="tab-btn" data-filter="education" type="button">Education</button>
+        <button class="tab-btn active" data-filter="all" type="button" onclick="hgpiFilter('all', this)">All Programs</button>
+        <button class="tab-btn" data-filter="engineering" type="button" onclick="hgpiFilter('engineering', this)">Engineering</button>
+        <button class="tab-btn" data-filter="law" type="button" onclick="hgpiFilter('law', this)">Law</button>
+        <button class="tab-btn" data-filter="pharmacy" type="button" onclick="hgpiFilter('pharmacy', this)">Pharmacy</button>
+        <button class="tab-btn" data-filter="nursing" type="button" onclick="hgpiFilter('nursing', this)">Nursing</button>
+        <button class="tab-btn" data-filter="management" type="button" onclick="hgpiFilter('management', this)">Management &amp; IT</button>
+        <button class="tab-btn" data-filter="education" type="button" onclick="hgpiFilter('education', this)">Education</button>
       </div>
 
       <div class="courses-grid" id="coursesGrid">
@@ -349,4 +348,240 @@
         </article>
         <article class="course-card" data-category="nursing">
           <div><span class="tag">Nursing</span><h3>GNM (General Nursing &amp; Midwifery)</h3><p>Practice-driven nursing diploma preparing graduates for hospital, clinical, and community healthcare roles.</p></div>
-          <div><div class="cou
+          <div><div class="course-meta">Duration: 3 Years • Full-Time</div><span class="free-badge">+ Free ₹24,000 AI &amp; Cyber Track</span></div>
+        </article>
+        <article class="course-card" data-category="management">
+          <div><span class="tag">Management &amp; IT</span><h3>BBA</h3><p>Bachelor of Business Administration covering leadership, marketing, finance, entrepreneurship, and business analytics.</p></div>
+          <div><div class="course-meta">Duration: 3 Years • Tuition: ₹1.20 Lakh</div><span class="free-badge">+ Free ₹24,000 AI &amp; Cyber Track</span></div>
+        </article>
+        <article class="course-card" data-category="management">
+          <div><span class="tag">Management &amp; IT</span><h3>BCA</h3><p>Bachelor of Computer Applications focusing on programming, algorithms, databases, web systems, and software engineering.</p></div>
+          <div><div class="course-meta">Duration: 3 Years • Tuition: ₹1.35 Lakh</div><span class="free-badge">+ Free ₹24,000 AI &amp; Cyber Track</span></div>
+        </article>
+        <article class="course-card" data-category="management">
+          <div><span class="tag">Management &amp; IT</span><h3>MBA</h3><p>Master of Business Administration offering strategic leadership training across Finance, HR, Marketing, and International Business.</p></div>
+          <div><div class="course-meta">Duration: 2 Years • Tuition: ₹1.39 Lakh</div><span class="free-badge">+ Free ₹24,000 AI &amp; Cyber Track</span></div>
+        </article>
+        <article class="course-card" data-category="education">
+          <div><span class="tag">Education</span><h3>B.Ed. &amp; D.El.Ed.</h3><p>NCTE-approved teacher education programs equipping future educators with modern pedagogy and smart-classroom skills.</p></div>
+          <div><div class="course-meta">Duration: 2 Years each • Full-Time</div><span class="free-badge">+ Free ₹24,000 AI &amp; Cyber Track</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="fees">
+      <div class="section-header">
+        <span class="eyebrow">Exact Savings for Parents &amp; Students</span>
+        <h2>Tuition Fee Comparison &amp; Savings</h2>
+        <p>Strictly tuition fees only—no hostel, mess, or travel charges mixed in. Compare exact tuition savings plus the complimentary ₹24,000 AI &amp; Cybersecurity program.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Program</th>
+              <th>Duration</th>
+              <th>HGPI Total Tuition*</th>
+              <th>Other Private Universities</th>
+              <th>Exact Tuition Savings</th>
+              <th>AI &amp; Cybersecurity Program</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Engineering (B.Tech)</strong></td>
+              <td>4 Years</td>
+              <td class="hgpi-col">₹2.83 Lakh</td>
+              <td>₹4.80 – ₹10.00+ Lakh</td>
+              <td class="save-col">Save ₹1.97 – ₹7.17+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>Law (B.A. LL.B.)</strong></td>
+              <td>5 Years</td>
+              <td class="hgpi-col">₹2.52 Lakh</td>
+              <td>₹4.50 – ₹9.00+ Lakh</td>
+              <td class="save-col">Save ₹1.98 – ₹6.48+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>Law (LL.B.)</strong></td>
+              <td>3 Years</td>
+              <td class="hgpi-col">₹1.52 Lakh</td>
+              <td>₹2.40 – ₹5.50+ Lakh</td>
+              <td class="save-col">Save ₹0.88 – ₹3.98+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>Pharmacy (B.Pharmacy)</strong></td>
+              <td>4 Years</td>
+              <td class="hgpi-col">₹3.05 Lakh</td>
+              <td>₹4.40 – ₹8.50+ Lakh</td>
+              <td class="save-col">Save ₹1.35 – ₹5.45+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>Nursing (B.Sc. Nursing)</strong></td>
+              <td>4 Years</td>
+              <td class="hgpi-col">₹4.50 – ₹5.18 Lakh</td>
+              <td>₹5.50 – ₹9.50+ Lakh</td>
+              <td class="save-col">Save ₹0.32 – ₹5.00+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>BBA</strong></td>
+              <td>3 Years</td>
+              <td class="hgpi-col">₹1.20 Lakh</td>
+              <td>₹2.70 – ₹6.00+ Lakh</td>
+              <td class="save-col">Save ₹1.50 – ₹4.80+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>BCA</strong></td>
+              <td>3 Years</td>
+              <td class="hgpi-col">₹1.35 Lakh</td>
+              <td>₹2.70 – ₹6.00+ Lakh</td>
+              <td class="save-col">Save ₹1.35 – ₹4.65+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+            <tr>
+              <td><strong>MBA</strong></td>
+              <td>2 Years</td>
+              <td class="hgpi-col">₹1.39 Lakh</td>
+              <td>₹2.50 – ₹6.50+ Lakh</td>
+              <td class="save-col">Save ₹1.11 – ₹5.11+ Lakh</td>
+              <td class="hgpi-col">HGPI: FREE (₹24,000 value)<br /><span style="font-weight:400; color:#991b1b;">Others: Charged Extra</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.84rem; color:var(--muted); margin-top:0.75rem;">*Indicative tuition figures compiled from public education portals for comparison. Verify exact current-year tuition schedules directly with HGPI Admissions. Savings shown are strictly tuition-only; add the complimentary ₹24,000 magnex.tech AI &amp; Cybersecurity benefit on top.</p>
+    </section>
+
+    <section id="campus">
+      <div class="section-header">
+        <span class="eyebrow">Campus Life</span>
+        <h2>On-Campus Hostel &amp; Facilities</h2>
+      </div>
+      <div class="grid-4">
+        <div class="info-card"><h3>On-Campus Hostel</h3><p>Safe residential facilities directly on campus, reducing daily commute time and travel costs.</p></div>
+        <div class="info-card"><h3>Central Library &amp; Wi-Fi</h3><p>900 sq. m. automated central library with books, journals, digital resources, and campus-wide Wi-Fi.</p></div>
+        <div class="info-card"><h3>Modern Labs &amp; Moot Court</h3><p>Dedicated Engineering, Computer, Pharmacy, and Nursing labs alongside a Moot Court for Law students.</p></div>
+        <div class="info-card"><h3>Smart Classrooms</h3><p>Spacious classrooms equipped with projectors, smart boards, and interactive hybrid-learning tools.</p></div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="section-header">
+        <span class="eyebrow">How to Apply</span>
+        <h2>Eligibility &amp; Admission Process</h2>
+      </div>
+      <div class="grid-3">
+        <div class="info-card"><div class="step-num">1</div><h3>Check Eligibility</h3><p>Minimum 50% aggregate in 10+2 for undergraduate programs; recognized bachelor's degree with 50% for postgraduate programs (per council norms).</p></div>
+        <div class="info-card"><div class="step-num">2</div><h3>Prepare Documents</h3><p>Keep 10th &amp; 12th / graduation marksheets, government ID proof, passport-size photos, and applicable entrance scorecards ready.</p></div>
+        <div class="info-card"><div class="step-num">3</div><h3>Counseling &amp; Scholarships</h3><p>Submit the inquiry form below for personalized counseling, merit-based scholarships, and free AI &amp; Cybersecurity onboarding.</p></div>
+      </div>
+    </section>
+
+    <section id="dates">
+      <div class="section-header">
+        <span class="eyebrow">Timeline</span>
+        <h2>Important Admission Dates (2027 Intake)</h2>
+      </div>
+      <ul class="dates-list">
+        <li><strong>Applications Open</strong><span>January 15, 2027</span></li>
+        <li><strong>Early Action &amp; Scholarship Deadline</strong><span>March 31, 2027</span></li>
+        <li><strong>Regular Application Deadline</strong><span>May 31, 2027</span></li>
+        <li><strong>Counseling &amp; Seat Allotment</strong><span>June 15 – July 10, 2027</span></li>
+        <li><strong>Academic Session Begins</strong><span>August 2, 2027</span></li>
+      </ul>
+    </section>
+
+    <section id="admissions">
+      <div class="section-header">
+        <span class="eyebrow">Get Started</span>
+        <h2>Admissions Inquiry Form</h2>
+        <p>Submit your details below and our admissions counselor will contact you with fee details, scholarships, and your complimentary ₹24,000 magnex.tech AI &amp; Cybersecurity track.</p>
+      </div>
+      <div class="form-card">
+        <form id="admissionsForm" action="mailto:aman39010@gmail.com" method="POST" enctype="text/plain">
+          <div class="form-grid">
+            <div><label for="fullName">Student Full Name <span class="req">*</span></label><input type="text" id="fullName" name="Student Name" placeholder="Enter your full name" required /></div>
+            <div><label for="phone">Phone Number <span class="req">*</span></label><input type="tel" id="phone" name="Phone Number" placeholder="+91 98765 43210" required /></div>
+            <div><label for="email">Email Address <span class="req">*</span></label><input type="email" id="email" name="Email Address" placeholder="you@example.com" required /></div>
+            <div><label for="city">City / Town</label><input type="text" id="city" name="City" placeholder="e.g. Kala Amb, Nahan, Chandigarh" /></div>
+            <div>
+              <label for="course">Course of Interest <span class="req">*</span></label>
+              <select id="course" name="Course of Interest" required>
+                <option value="" disabled selected>Select a course</option>
+                <option value="B.Tech (CSE / AI & ML / Civil / EE / ME)">B.Tech (CSE / AI &amp; ML / Civil / EE / ME)</option>
+                <option value="B.A. LL.B. (5 Years)">B.A. LL.B. (5 Years)</option>
+                <option value="LL.B. (3 Years)">LL.B. (3 Years)</option>
+                <option value="B.Pharmacy (4 Years)">B.Pharmacy (4 Years)</option>
+                <option value="D.Pharmacy (2 Years)">D.Pharmacy (2 Years)</option>
+                <option value="M.Pharmacy (2 Years)">M.Pharmacy (2 Years)</option>
+                <option value="B.Sc. Nursing (4 Years)">B.Sc. Nursing (4 Years)</option>
+                <option value="GNM (3 Years)">GNM (3 Years)</option>
+                <option value="BBA (3 Years)">BBA (3 Years)</option>
+                <option value="BCA (3 Years)">BCA (3 Years)</option>
+                <option value="MBA (2 Years)">MBA (2 Years)</option>
+                <option value="B.Ed. / D.El.Ed. (2 Years)">B.Ed. / D.El.Ed. (2 Years)</option>
+              </select>
+            </div>
+            <div><label for="qualification">Highest Qualification &amp; Score</label><input type="text" id="qualification" name="Qualification" placeholder="e.g. 12th Science - 78%" /></div>
+            <div class="full-width"><label for="message">Questions / Additional Message</label><textarea id="message" name="Message" placeholder="Ask about scholarships, hostel, campus visit, or the free magnex.tech AI & Cybersecurity program..."></textarea></div>
+            <div class="full-width consent">
+              <input type="checkbox" id="consent" name="Consent" value="Yes" required />
+              <label for="consent" style="font-weight:400; margin:0;">I agree to be contacted by the HGPI Admissions team regarding my inquiry and the complimentary ₹24,000 magnex.tech AI &amp; Cybersecurity program.</label>
+            </div>
+            <div class="full-width"><button type="submit" class="submit-btn">Submit Admissions Inquiry</button></div>
+          </div>
+          <div class="form-status" id="formStatus">Thank you! Your inquiry is ready to send to aman39010@gmail.com.</div>
+          <p class="form-note">Direct admissions contact: <a href="mailto:aman39010@gmail.com">aman39010@gmail.com</a></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Himalayan Group of Professional Institutions (HGPI)</strong> • Kala Amb, District Sirmaur, Himachal Pradesh</p>
+    <p style="margin-top:0.4rem;">Complimentary ₹24,000 AI &amp; Cybersecurity Program in collaboration with <strong>magnex.tech</strong> • Contact: <a href="mailto:aman39010@gmail.com">aman39010@gmail.com</a></p>
+    <p style="margin-top:0.4rem; opacity:0.75;">© 2027 HGPI Admissions Office. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function hgpiFilter(filterValue, clickedBtn) {
+      var selected = String(filterValue || 'all').toLowerCase().trim();
+      var buttons = document.querySelectorAll('.filter-tabs .tab-btn');
+      var cards = document.querySelectorAll('#coursesGrid .course-card');
+
+      for (var i = 0; i < buttons.length; i++) {
+        var b = buttons[i];
+        var match = clickedBtn ? (b === clickedBtn) : (b.getAttribute('data-filter') === selected);
+        b.classList.toggle('active', match);
+        b.setAttribute('aria-selected', match ? 'true' : 'false');
+      }
+
+      for (var j = 0; j < cards.length; j++) {
+        var card = cards[j];
+        var cat = String(card.getAttribute('data-category') || '').toLowerCase().trim();
+        var show = (selected === 'all' || cat === selected);
+        card.style.display = show ? 'flex' : 'none';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      hgpiFilter('all', document.querySelector('.filter-tabs .tab-btn[data-filter="all"]'));
+      var form = document.getElementById('admissionsForm');
+      var status = document.getElementById('formStatus');
+      if (form && status) {
+        form.addEventListener('submit', function () {
+          status.style.display = 'block';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
