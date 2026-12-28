@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Himalayan Group | College Admissions 2027 &amp; Fee Comparison</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #d69e2e;
+      --accent-soft: #fefcbf;
+      --bg: #f7fafc;
+      --surface: #ffffff;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --border: #e2e8f0;
+      --success-bg: #f0fff4;
+      --success-border: #38a169;
+      --success-text: #22543d;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 0.75rem; }
+    header p { max-width: 720px; margin: 0 auto 1.5rem; opacity: 0.92; font-size: 1.1rem; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(214, 158, 46, 0.22);
+      border: 1px solid rgba(214, 158, 46, 0.75);
+      color: #fefcbf;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #1a202c;
+      font-weight: 700;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 0.8rem;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--primary-light); text-decoration: underline; }
+    main { max-width: 1040px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .section-intro {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+      font-size: 0.98rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.5rem; font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .highlight-banner {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-left: 6px solid var(--success-border);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .highlight-banner h3 {
+      color: var(--success-text);
+      font-size: 1.25rem;
+      margin-bottom: 0.45rem;
+    }
+    .highlight-banner p {
+      color: var(--success-text);
+      font-size: 0.96rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+      font-size: 0.95rem;
+    }
+    thead th {
+      background: var(--primary);
+      color: #fff;
+      text-align: left;
+      padding: 0.95rem 1rem;
+      font-weight: 600;
+    }
+    tbody td {
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    .hg-col {
+      background: rgba(56, 161, 105, 0.07);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .pill {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: #744210;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-top: 0.25rem;
+    }
+    .dates-list { list-style: none; }
+    .dates-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      padding: 0.9rem 1.2rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .dates-list strong { color: var(--primary); }
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem 0.85rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.15);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .full-width { grid-column: 1 / -1; }
+    .note { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
+    .disclaimer {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #edf2f7;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-top: 1rem;
+    }
+    footer {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero-badge">Complimentary AI &amp; Cybersecurity Courses Included Across All Programs</div>
+    <h1>Himalayan Group &mdash; College Admissions 2027</h1>
+    <p>Explore undergraduate and postgraduate programs, compare indicative tuition fees, eligibility requirements, important dates, and submit your admission inquiry directly to our admissions team.</p>
+    <a class="btn" href="#inquiry">Submit Inquiry Form</a>
+  </header>
+
+  <nav>
+    <a href="#programs">Programs</a>
+    <a href="#ai-cyber">AI &amp; Cybersecurity</a>
+    <a href="#fees">Fee Comparison</a>
+    <a href="#eligibility">Eligibility &amp; Process</a>
+    <a href="#dates">Important Dates</a>
+    <a href="#inquiry">Inquiry Form</a>
+  </nav>
+
+  <main>
+    <section id="programs">
+      <h2>Programs Offered</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Engineering &amp; Technology (B.Tech / M.Tech)</h3>
+          <p>Computer Science, Artificial Intelligence, Electronics, Mechanical, and Civil Engineering with hands-on labs and industry internships.</p>
+          <span class="pill">+ Free AI &amp; Cybersecurity Track</span>
+        </div>
+        <div class="card">
+          <h3>Management &amp; Commerce (BBA / MBA / B.Com)</h3>
+          <p>Core business fundamentals, finance, marketing, analytics, and entrepreneurship supported by live case studies and placement guidance.</p>
+          <span class="pill">+ Free AI &amp; Cybersecurity Track</span>
+        </div>
+        <div class="card">
+          <h3>Sciences &amp; Humanities (B.Sc / M.Sc / B.A)</h3>
+          <p>Interdisciplinary programs in Mathematics, Physics, Data Science, Economics, Psychology, and Media Studies.</p>
+          <span class="pill">+ Free AI &amp; Cybersecurity Track</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-cyber">
+      <h2>Complimentary AI &amp; Cybersecurity Advantage</h2>
+      <div class="highlight-banner">
+        <h3>Included at No Extra Cost Across Every Program</h3>
+        <p>Every student enrolled at Himalayan Group&mdash;regardless of whether they choose Engineering, Management, Commerce, Sciences, or Humanities&mdash;receives complimentary access to foundational and applied courses in <strong>Artificial Intelligence</strong> and <strong>Cybersecurity</strong>.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Artificial Intelligence (AI)</h3>
+          <p>Practical training in AI tools, prompt engineering, data literacy, and automation workflows tailored to your chosen discipline.</p>
+        </div>
+        <div class="card">
+          <h3>Cybersecurity</h3>
+          <p>Core skills in digital safety, threat awareness, privacy best practices, and secure workplace systems for modern careers.</p>
+        </div>
+        <div class="card">
+          <h3>Zero Add-On Fees</h3>
+          <p>Unlike other universities that charge extra for certificate add-ons or specialization modules, these courses are bundled into your admission.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="fees">
+      <h2>Indicative Tuition Fee Comparison</h2>
+      <p class="section-intro">Compare Himalayan Group indicative placeholder tuition values against typical tuition ranges at other private and regional universities. No exact confidential fee figures are published on this page.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Program Category</th>
+              <th>Himalayan Group (Indicative Placeholder)</th>
+              <th>Other Universities (Typical Range)</th>
+              <th>Complimentary AI &amp; Cybersecurity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Engineering &amp; Tech</strong><br>(B.Tech / M.Tech)</td>
+              <td class="hg-col">[&#8377;XX,XXX &ndash; &#8377;XX,XXX / year]<br><span class="note">Placeholder value</span></td>
+              <td>[Higher tier &mdash; typically &#8377;1,20,000 &ndash; &#8377;2,50,000+ / year]</td>
+              <td><strong>Included (&#8377;0 extra)</strong><br><span class="note">Often paid add-on elsewhere</span></td>
+            </tr>
+            <tr>
+              <td><strong>Management &amp; Commerce</strong><br>(BBA / B.Com / MBA)</td>
+              <td class="hg-col">[&#8377;XX,XXX &ndash; &#8377;XX,XXX / year]<br><span class="note">Placeholder value</span></td>
+              <td>[Higher tier &mdash; typically &#8377;90,000 &ndash; &#8377;2,20,000+ / year]</td>
+              <td><strong>Included (&#8377;0 extra)</strong><br><span class="note">Often paid add-on elsewhere</span></td>
+            </tr>
+            <tr>
+              <td><strong>Sciences &amp; Humanities</strong><br>(B.Sc / M.Sc / B.A)</td>
+              <td class="hg-col">[&#8377;XX,XXX &ndash; &#8377;XX,XXX / year]<br><span class="note">Placeholder value</span></td>
+              <td>[Higher tier &mdash; typically &#8377;60,000 &ndash; &#8377;1,50,000+ / year]</td>
+              <td><strong>Included (&#8377;0 extra)</strong><br><span class="note">Often paid add-on elsewhere</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer"><strong>Note:</strong> All Himalayan Group tuition figures shown above are indicative placeholders only and do not represent exact or confidential fee schedules. Actual fees, scholarships, and payment plans are shared directly during admissions counseling. Other university figures are approximate illustrative ranges for comparison.</p>
+    </section>
+
+    <section id="eligibility">
+      <h2>Eligibility &amp; Admission Process</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>1. Eligibility Criteria</h3>
+          <p>Minimum 50% aggregate in 10+2 (or equivalent) for undergraduate programs; recognized bachelor's degree with 50% for postgraduate programs.</p>
+        </div>
+        <div class="card">
+          <h3>2. Documents Required</h3>
+          <p>Academic transcripts (10th &amp; 12th / graduation), government ID proof, passport-size photographs, and entrance exam scorecard (if applicable).</p>
+        </div>
+        <div class="card">
+          <h3>3. Scholarships &amp; Aid</h3>
+          <p>Merit-based tuition waivers, sports scholarships, and need-based financial assistance are available for eligible applicants.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="dates">
+      <h2>Important Admission Dates (2027 Intake)</h2>
+      <ul class="dates-list">
+        <li><strong>Applications Open</strong><span>January 15, 2027</span></li>
+        <li><strong>Early Action &amp; Scholarship Deadline</strong><span>March 31, 2027</span></li>
+        <li><strong>Regular Application Deadline</strong><span>May 31, 2027</span></li>
+        <li><strong>Counseling &amp; Seat Allotment</strong><span>June 15 &ndash; July 10, 2027</span></li>
+        <li><strong>Academic Session Begins</strong><span>August 2, 2027</span></li>
+      </ul>
+    </section>
+
+    <section id="inquiry">
+      <h2>Admissions Inquiry Form</h2>
+      <div class="form-card">
+        <!--
+          To enable instant server-side submission with Formspree:
+          Replace the action attribute below with your Formspree endpoint URL, e.g.:
+          action="https://formspree.io/f/YOUR_FORM_ID"
+        -->
+        <form id="inquiryForm" action="mailto:aman39010@gmail.com" method="POST" enctype="text/plain">
+          <div class="form-grid">
+            <div>
+              <label for="fullName">Full Name *</label>
+              <input type="text" id="fullName" name="Full Name" required placeholder="Enter your full name">
+            </div>
+            <div>
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="Email" required placeholder="you@example.com">
+            </div>
+            <div>
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="Phone" required placeholder="+91 98765 43210">
+            </div>
+            <div>
+              <label for="program">Program of Interest *</label>
+              <select id="program" name="Program" required>
+                <option value="">Select a program</option>
+                <option value="B.Tech / Engineering">B.Tech / Engineering</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="BBA / B.Com">BBA / B.Com</option>
+                <option value="MBA">MBA</option>
+                <option value="B.Sc / M.Sc">B.Sc / M.Sc</option>
+                <option value="B.A / Humanities">B.A / Humanities</option>
+              </select>
+            </div>
+            <div class="full-width">
+              <label for="qualification">Highest Qualification &amp; Score</label>
+              <input type="text" id="qualification" name="Qualification" placeholder="e.g., Class 12 CBSE - 88%">
+            </div>
+            <div class="full-width">
+              <label for="message">Questions / Message</label>
+              <textarea id="message" name="Message" placeholder="Tell us about your interests, fee details inquiry, scholarship questions, or preferred counseling date..."></textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn">Submit Inquiry</button>
+          <p class="note">Submissions are routed directly to <a href="mailto:aman39010@gmail.com">aman39010@gmail.com</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2027 Himalayan Group Admissions Office &middot; Contact: <a href="mailto:aman39010@gmail.com">aman39010@gmail.com</a></p>
+  </footer>
+</body>
+</html>
