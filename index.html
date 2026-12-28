@@ -63,6 +63,10 @@ input,select,textarea{background:#0b1220;color:var(--ink)}
 footer a{color:var(--sun)}svg path:first-child{fill:#134e4a}svg path:last-child{fill:#0b1220}
 .inst{flex-basis:100%;text-align:center;font:700 clamp(1.05rem,3.6vw,1.6rem) Georgia,serif;padding-bottom:.4rem;border-bottom:3px solid var(--sun)}
 html{scroll-padding-top:150px}
+.only{background:#ffb703;color:#14213d;text-align:center;font-weight:800;font-size:clamp(1.05rem,3vw,1.35rem);padding:1.1rem 5%}
+.ask{position:fixed;right:14px;bottom:14px;z-index:9}
+footer{padding-bottom:5.5rem}
+.btn.go.ask{background:var(--sun);color:#06221f}
 </style>
 </head>
 <body>
@@ -80,6 +84,7 @@ html{scroll-padding-top:150px}
 <a class="btn" href="#fees">Compare fees</a>
 <svg viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#1f5c4a" d="M0 90V60L180 15 330 62 520 5 720 70 900 25 1060 55 1200 20V90Z"/><path fill="#f4f8f7" d="M0 90V78L260 50 470 82 690 45 930 80 1200 55V90Z"/></svg>
 </header>
+<div class="only">Only students who enrol at Himalayan Group of Professional Institutions get the ₹24,000 AI &amp; Cybersecurity program as complimentary.</div>
 
 <section id="why">
 <h2>Why this matters for your future</h2>
@@ -132,21 +137,22 @@ html{scroll-padding-top:150px}
 
 <section id="inquiry">
 <h2>Admission inquiry</h2>
+<p>Fill in the form and press Send inquiry. Our admissions team will contact you.</p>
 <form action="https://formsubmit.co/aman39010@gmail.com" method="POST">
 <input type="hidden" name="_subject" value="New HGPI admission inquiry">
 <input type="hidden" name="_template" value="table">
 <input type="text" name="_honey" style="display:none" tabindex="-1">
 <label>Student name<input name="name" required></label>
 <label>Phone number<input name="phone" type="tel" pattern="[0-9+ \-]{10,15}" required></label>
-<label>Email<input name="email" type="email" required></label>
+<label>Email (optional)<input name="email" type="email"></label>
 <label>Course<select name="course" id="course" required><option value="">Choose a course</option></select></label>
-<label>Message<textarea name="message" rows="4"></textarea></label>
+<label>Message (optional)<textarea name="message" rows="4"></textarea></label>
 <label class="check"><input type="checkbox" name="consent" value="Yes" required>I agree to be contacted about admission.</label>
-<button class="go">Send inquiry</button>
+<button class="go" type="submit">Send inquiry</button>
 </form>
-<p>Form not working? <a href="mailto:aman39010@gmail.com?subject=HGPI admission inquiry">Email us instead</a>.</p>
 </section>
 
+<a class="btn go ask" href="#inquiry">Ask a query</a>
 <footer>HGPI, Kala Amb, Himachal Pradesh<br><a href="#top">Back to top</a></footer>
 
 <script>
@@ -171,7 +177,7 @@ const $=id=>document.getElementById(id);
 const money=v=>typeof v==="number"?"₹"+(v/100000).toFixed(2)+" lakh":v||"Ask us";
 function show(cat){
   $("list").innerHTML=courses.filter(c=>cat==="All"||c[0]===cat).map(c=>
-    `<article class="card"><h3>${c[1]}</h3><p>${c[2]}</p><p><b>Tuition: ${money(c[3])}</b></p><p>Includes AI &amp; Cybersecurity worth ₹24,000, complimentary.</p><a class="btn" href="#inquiry" data-course="${c[1]}">Ask about this course</a></article>`).join("");
+    `<article class="card"><h3>${c[1]}</h3><p>${c[2]}</p><p><b>Tuition: ${money(c[3])}</b></p><p>Complimentary for Himalayan Group students only: AI &amp; Cybersecurity worth ₹24,000.</p><a class="btn" href="#inquiry" data-course="${c[1]}">Ask about this course</a></article>`).join("");
   document.querySelectorAll("#tabs button").forEach(b=>{
     b.className=b.textContent===cat?"on":"";
     b.setAttribute("aria-pressed",b.textContent===cat);
